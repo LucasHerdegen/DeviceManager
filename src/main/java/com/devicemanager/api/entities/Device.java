@@ -1,25 +1,25 @@
 package com.devicemanager.api.entities;
 
 import jakarta.persistence.*;
+import lombok.Getter;
 import lombok.Setter;
 
 @Entity
 @Table(name = "Devices")
+@Getter
+@Setter
 public class Device
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Setter
     @Column(nullable = false)
     private String name;
 
-    @Setter
     @Column
     private int requiredEnergy;
 
-    @Setter
     @Column(nullable = false)
     private String ownerName;
 

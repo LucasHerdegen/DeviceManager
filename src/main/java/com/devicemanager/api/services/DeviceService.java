@@ -22,7 +22,7 @@ public class DeviceService
     {
         try
         {
-            Device device = repository.getReferenceById(id);
+            Device device = repository.findById(id).orElse(null);
             return device;
         }
         catch (Exception ignored) { }
@@ -42,7 +42,7 @@ public class DeviceService
     {
         try
         {
-            Device device = repository.getReferenceById(id);
+            Device device = repository.findById(id).orElse(null);
 
             device.setName(name);
             device.setRequiredEnergy(requiredEnergy);

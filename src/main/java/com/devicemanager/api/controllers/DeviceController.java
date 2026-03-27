@@ -1,5 +1,7 @@
 package com.devicemanager.api.controllers;
 
+import com.devicemanager.api.dtos.PostDeviceDto;
+import com.devicemanager.api.dtos.PutDeviceDto;
 import com.devicemanager.api.entities.Device;
 import com.devicemanager.api.services.DeviceService;
 import lombok.RequiredArgsConstructor;
@@ -34,12 +36,12 @@ public class DeviceController
     }
 
     @PostMapping
-    public ResponseEntity createDevice(String name, int requiredEnergy, String ownerName)
+    public ResponseEntity createDevice(@RequestBody PostDeviceDto dto)
     {
-        if (name.length() <= 1 || requiredEnergy <= 0 || ownerName.length() <= 1)
+        if (dto.name.length() <= 1 || dto.requiredEnergy <= 0 || dto.ownerName.length() <= 1)
             return ResponseEntity.badRequest().build();
 
-        boolean result = service.createDevice(name, requiredEnergy, ownerName);
+        boolean result = service.createDevice(dto.name, dto.requiredEnergy, dto.ownerName);
 
         if (!result)
             return ResponseEntity.badRequest().build();
@@ -48,12 +50,12 @@ public class DeviceController
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Device> updateDevice(@PathVariable Long id,String name, int requiredEnergy, String ownerName)
+    public ResponseEntity<Device> updateDevice(@PathVariable Long id, @RequestBody PutDeviceDto dto)
     {
-        if (name.length() <= 1 || requiredEnergy <= 0 || ownerName.length() <= 1 || id < 0)
+        if (dto.name.length() <= 1 || dto.requiredEnergy <= 0 || dto.ownerName.length() <= 1 || id < 0)
             return ResponseEntity.badRequest().build();
 
-        Device device = service.updateDevice(id, name, requiredEnergy, ownerName);
+        Device device = service.updateDevice(id, dto.name, dto.requiredEnergy, dto.ownerName);
 
         if (device == null)
             return ResponseEntity.notFound().build();
@@ -62,7 +64,7 @@ public class DeviceController
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity deleteDevice(Long id)
+    public ResponseEntity deleteDevice(@PathVariable Long id)
     {
         if (id < 0)
             return ResponseEntity.badRequest().build();
