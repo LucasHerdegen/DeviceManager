@@ -1,6 +1,7 @@
 package com.devicemanager.api.entities;
 
 import jakarta.persistence.*;
+import lombok.Setter;
 
 @Entity
 @Table(name = "Devices")
@@ -8,14 +9,17 @@ public class Device
 {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
+    @Setter
     @Column(nullable = false)
     private String name;
 
+    @Setter
     @Column
     private int requiredEnergy;
 
+    @Setter
     @Column(nullable = false)
     private String ownerName;
 
